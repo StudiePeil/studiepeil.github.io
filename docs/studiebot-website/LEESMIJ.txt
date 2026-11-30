@@ -1,0 +1,17 @@
+STUDIEBOT - WEBSITE (met open dagen-widget)
+===========================================
+Zet de inhoud van deze map online (GitHub Pages, map 'docs').
+
+- index.html        homepage
+- hoe-werkt.html    uitleg in vier stappen
+- broklede-chatbot.html    het onderzoek
+- open-dagen.html   open dagen, met de widget van Studiekeuze123
+- vragen.html       veelgestelde vragen, goed om te weten en privacy
+- assets/style.css  kleuren, lettertypes en opmaak
+
+LET OP: de open dagen-widget is gekoppeld aan het adres
+chrishommelberg.github.io/studiebotpws/ . Op je eigen computer (index.html dubbelklikken)
+of op een ander adres laadt de kalender daarom waarschijnlijk niet. Test de widget op de
+online site.
+
+Link naar de test: zoek in de html-bestanden naar 'streamlit.app'.
