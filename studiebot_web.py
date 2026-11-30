@@ -105,28 +105,39 @@ def vraag_advies(prompt):
 # "slaat_op" bewaart het antwoord apart, zodat we het in de AI-opdracht kunnen gebruiken.
 # "alleen_bij_diploma" laat een vraag alleen zien bij bepaalde diploma's.
 vragen = [
-    {"type": "keuze", "tekst": "Op welk niveau zit je nu op school?",
-     "opties": ["Mavo", "Havo", "Vwo", "Anders"], "slaat_op": "diploma"},
-    {"type": "keuze", "tekst": "Welk profiel heb je (of kies je)?",
-     "opties": ["Cultuur & Maatschappij (C&M)", "Economie & Maatschappij (E&M)",
-                "Natuur & Techniek (N&T)", "Natuur & Gezondheid (N&G)", "Anders"],
-     "slaat_op": "profiel", "alleen_bij_diploma": ["Havo", "Vwo"]},
-    {"type": "multi", "tekst": "Welk soort opleiding wil je overwegen?",
-     "opties": ["MBO", "HBO", "WO"], "slaat_op": "niveaus",
-     "hulp": "Je kunt er meerdere kiezen. De adviezen blijven binnen jouw keuze."},
-    {"type": "open", "tekst": "Wat zou je doen op een dag zonder verplichtingen of schoolwerk?"},
-    {"type": "keuze", "tekst": "Als je in een team werkt, welke rol pak je het snelst?",
-     "opties": ["De aanjager die knopen doorhakt", "De denker die het overzicht bewaakt", "De verbinder die zorgt dat iedereen meedoet"]},
-    {"type": "open", "tekst": "Noem een probleem (groot of klein) dat je onlangs hebt opgelost, en hoe je dat aanpakte."},
-    {"type": "keuze", "tekst": "Welke uitspraak past het best bij jou?",
-     "opties": ["Ik wil snel resultaat zien", "Ik wil tot op de bodem begrijpen hoe iets werkt", "Ik wil vooral dat mensen zich beter voelen door wat ik doe"]},
-    {"type": "open", "tekst": "Welk vak of onderwerp op school vond je het minst leuk, en waarom?"},
-    {"type": "keuze", "tekst": "Hoe ga je om met een taak die je niet meteen begrijpt?",
-     "opties": ["Ik zoek het zelf helemaal uit voor ik het opgeef", "Ik vraag snel hulp aan iemand anders", "Ik laat het even liggen en kom er later op terug"]},
-    {"type": "open", "tekst": "Is er een vaardigheid die je nu al goed beheerst, waar je zelf best trots op bent?"},
-    {"type": "keuze", "tekst": "Wat spreekt je meer aan in een toekomstige baan?",
-     "opties": ["Veel afwisseling en onzekerheid", "Duidelijke structuur en herhaling", "Een mix van beide"]},
+    {'type': 'keuze', 'deel': 'Jouw situatie', 'tekst': 'Op welk niveau zit je nu op school?', 'opties': ['VMBO', 'Havo', 'Vwo', 'Anders'], 'slaat_op': 'diploma'},
+    {'type': 'keuze', 'deel': 'Jouw situatie', 'tekst': 'Welk profiel heb je (of kies je)?', 'opties': ['Cultuur & Maatschappij (C&M)', 'Economie & Maatschappij (E&M)', 'Natuur & Techniek (N&T)', 'Natuur & Gezondheid (N&G)', 'Anders'], 'slaat_op': 'profiel', 'alleen_bij_diploma': ['Havo', 'Vwo']},
+    {'type': 'multi', 'deel': 'Jouw situatie', 'tekst': 'Welk soort opleiding wil je overwegen?', 'opties': ['MBO', 'HBO', 'WO'], 'slaat_op': 'niveaus', 'hulp': 'Je kunt er meerdere kiezen. De adviezen blijven binnen jouw keuze.'},
+    {'type': 'multi', 'deel': 'Jouw situatie', 'tekst': 'Welke schoolvakken vind je het leukst?', 'opties': ['Wiskunde', 'Natuurkunde of scheikunde', 'Biologie', 'Economie of bedrijfseconomie', 'Geschiedenis of maatschappijleer', 'Talen (Nederlands, Engels, andere talen)', 'Kunst, muziek of drama', 'Informatica', 'Lichamelijke opvoeding', 'Anders'], 'hulp': 'Kies er zoveel als je wilt.'},
+    {'type': 'open', 'deel': 'Interesses', 'tekst': 'Wat zou je doen op een dag zonder verplichtingen of schoolwerk?'},
+    {'type': 'multi', 'deel': 'Interesses', 'tekst': 'Welke onderwerpen spreken je het meest aan?', 'opties': ['Gezondheid en zorg', 'Techniek en uitvinden', 'Computers en software', 'Mensen en gedrag', 'Geld en ondernemen', 'Recht en maatschappij', 'Natuur en milieu', 'Kunst en design', 'Media en communicatie', 'Onderwijs en opvoeding', 'Sport en bewegen', 'Wetenschap en onderzoek'], 'hulp': 'Kies de onderwerpen die het best bij je passen.'},
+    {'type': 'open', 'deel': 'Interesses', 'tekst': 'Waar word je enthousiast van, zodat je er uren over kunt praten?'},
+    {'type': 'keuze', 'deel': 'Interesses', 'tekst': 'Welke activiteit zou je het liefst doen?', 'opties': ['Iets repareren of bouwen', 'Iemand helpen met een probleem', 'Iets creatiefs maken, zoals een ontwerp of verhaal', 'Een onderzoek of plan uitwerken', 'Een groep aansturen']},
+    {'type': 'keuze', 'deel': 'Interesses', 'tekst': 'Waarmee of met wie werk je later het liefst?', 'opties': ['Met mensen', 'Met techniek en machines', 'Met cijfers en data', 'Met ideeën en creativiteit', 'Met dieren of de natuur', 'Een mix van deze dingen']},
+    {'type': 'open', 'deel': 'Interesses', 'tekst': 'Welk vak of onderwerp op school vond je het minst leuk, en waarom?'},
+    {'type': 'multi', 'deel': 'Waar ben je goed in', 'tekst': 'Waarvoor vragen anderen jou vaak om hulp?', 'opties': ['Dingen uitleggen', 'Organiseren en regelen', 'Luisteren en advies geven', 'Iets repareren of uitzoeken', 'Creatieve ideeën bedenken', 'Een verhaal of presentatie maken', 'Rekenen of cijfers', 'Niets in het bijzonder']},
+    {'type': 'open', 'deel': 'Waar ben je goed in', 'tekst': 'Is er een vaardigheid die je nu al goed beheerst, waar je zelf best trots op bent?'},
+    {'type': 'open', 'deel': 'Waar ben je goed in', 'tekst': 'Noem een probleem (groot of klein) dat je onlangs hebt opgelost, en hoe je dat aanpakte.'},
+    {'type': 'keuze', 'deel': 'Waar ben je goed in', 'tekst': 'Hoe ga je om met een taak die je niet meteen begrijpt?', 'opties': ['Ik zoek het zelf helemaal uit voor ik het opgeef', 'Ik vraag snel hulp aan iemand anders', 'Ik laat het even liggen en kom er later op terug']},
+    {'type': 'keuze', 'deel': 'Waar ben je goed in', 'tekst': 'Hoe gaat het je af met wiskunde en rekenen?', 'opties': ['Het gaat me makkelijk af', 'Het gaat redelijk, zeker als ik oefen', 'Het is niet mijn sterkste kant']},
+    {'type': 'keuze', 'deel': 'Waar ben je goed in', 'tekst': 'Hoe gaat het je af met taal en schrijven?', 'opties': ['Het gaat me makkelijk af', 'Het gaat redelijk, zeker als ik oefen', 'Het is niet mijn sterkste kant']},
+    {'type': 'keuze', 'deel': 'Waar ben je goed in', 'tekst': 'Hoe leer je het liefst?', 'opties': ['Vooral theorie en lezen', 'Vooral praktisch bezig zijn', 'Een mix van beide']},
+    {'type': 'keuze', 'deel': 'Hoe werk je', 'tekst': 'Als je in een team werkt, welke rol pak je het snelst?', 'opties': ['De aanjager die knopen doorhakt', 'De denker die het overzicht bewaakt', 'De verbinder die zorgt dat iedereen meedoet']},
+    {'type': 'keuze', 'deel': 'Hoe werk je', 'tekst': 'Werk je liever alleen of samen?', 'opties': ['Liever alleen', 'Liever samen', 'Dat maakt me niet uit']},
+    {'type': 'keuze', 'deel': 'Hoe werk je', 'tekst': 'Hoe ga je om met een deadline?', 'opties': ['Ik begin op tijd en hou me aan mijn planning', 'Ik werk het best onder druk, vlak voor de deadline', 'Dat verschilt per keer']},
+    {'type': 'keuze', 'deel': 'Hoe werk je', 'tekst': 'Hoe reageer je als het druk of stressvol wordt?', 'opties': ['Ik blijf rustig en houd overzicht', 'Ik word gespannen, maar zet door', 'Ik heb dan structuur of steun van anderen nodig']},
+    {'type': 'keuze', 'deel': 'Hoe werk je', 'tekst': 'Wat past het best bij hoe je werkt?', 'opties': ['Nauwkeurig en gedetailleerd', 'Snel en praktisch', 'Met overzicht en grote lijnen']},
+    {'type': 'keuze', 'deel': 'Hoe werk je', 'tekst': 'Hoe vind je het om voor een groep te staan, bijvoorbeeld bij een presentatie?', 'opties': ['Dat vind ik prettig', 'Dat gaat wel', 'Dat vermijd ik liever']},
+    {'type': 'keuze', 'deel': 'Wat drijft je', 'tekst': 'Welke uitspraak past het best bij jou?', 'opties': ['Ik wil snel resultaat zien', 'Ik wil tot op de bodem begrijpen hoe iets werkt', 'Ik wil vooral dat mensen zich beter voelen door wat ik doe']},
+    {'type': 'keuze', 'deel': 'Wat drijft je', 'tekst': 'Wat is voor jou het belangrijkst in een baan?', 'opties': ['Een goed salaris', 'Werk dat iets betekent voor anderen', 'Een goede balans tussen werk en privé', 'Veel kunnen leren en groeien', 'Zekerheid en een vaste baan']},
+    {'type': 'keuze', 'deel': 'Wat drijft je', 'tekst': 'Wat spreekt je meer aan in een toekomstige baan?', 'opties': ['Veel afwisseling en onzekerheid', 'Duidelijke structuur en herhaling', 'Een mix van beide']},
+    {'type': 'keuze', 'deel': 'Wat drijft je', 'tekst': 'Wat weegt voor jou het zwaarst bij je studiekeuze?', 'opties': ['Dat ik de studie echt leuk vind', 'Dat ik daarna makkelijk een baan vind', 'Dat ik er goed mee kan verdienen', 'Dat de studie me uitdaagt']},
+    {'type': 'open', 'deel': 'Wat drijft je', 'tekst': 'Hoe zie je jezelf over tien jaar, qua werk en leven?'},
+    {'type': 'keuze', 'deel': 'Praktisch', 'tekst': 'Hoe ver wil je reizen voor je studie?', 'opties': ['Dichtbij, ik blijf thuis wonen', 'Tot ongeveer een uur reizen', 'Ik wil op kamers of verhuizen']},
+    {'type': 'keuze', 'deel': 'Praktisch', 'tekst': 'Hoe lang wil je ongeveer studeren?', 'opties': ['Zo kort mogelijk', 'Ongeveer vier jaar', 'Langer is prima, als het past']},
+    {'type': 'open', 'deel': 'Praktisch', 'tekst': 'Is er iets dat je zeker niet wilt doen in je studie of later werk? Schrijf anders: niets.'},
 ]
+
 
 # ---------- Stijl ----------
 st.markdown("""
@@ -149,7 +160,6 @@ header[data-testid="stHeader"] { background: transparent; height: 0; }
 .topbar .sub { color:var(--muted); font-size:.95rem; margin-left:.4rem; }
 
 .welkom h1 { font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(2.2rem,4.5vw,3.6rem); line-height:1.05; margin:0 0 1rem 0; letter-spacing:-.02em; }
-.welkom h1 .hl { background: linear-gradient(transparent 62%, var(--yellow) 62%); }
 .welkom p { font-size:1.2rem; max-width:46rem; line-height:1.55; color:#2B2838; margin:.4rem 0; }
 .welkom .klein { font-size:.95rem; color:var(--muted); margin-top:1.2rem; }
 
@@ -183,11 +193,14 @@ div[data-testid="stRadio"] label:has(input:checked) { border-color:var(--blue); 
 div[data-testid="stRadio"] label p { font-size:1.25rem !important; font-weight:500; }
 div[data-testid="stRadio"] label > div:first-child { transform:scale(1.25); margin-right:.4rem; }
 
-/* Pills (meerkeuze) */
-button[data-testid="stBaseButton-pills"], button[data-testid="stBaseButton-pillsActive"] { font-size:1.25rem !important; padding:1rem 2rem !important; border-radius:18px !important; background:#fff; border:2px solid transparent !important; box-shadow:0 2px 10px rgba(20,18,31,.06); }
-button[data-testid="stBaseButton-pills"] p, button[data-testid="stBaseButton-pillsActive"] p { font-size:1.25rem !important; font-weight:500; }
-button[data-testid="stBaseButton-pillsActive"] { border-color:var(--blue) !important; background:#F1F5FF !important; }
-button[data-testid="stBaseButton-pills"]:hover { border-color:var(--yellow) !important; }
+/* Meerkeuze-knoppen (pills) */
+.stElementContainer:has(> div[data-testid="stButtonGroup"]) { width:100% !important; }
+div[data-testid="stButtonGroup"] { width:100%; }
+div[data-testid="stButtonGroup"] > div { flex-wrap:wrap !important; overflow:visible !important; gap:.8rem !important; }
+div[data-testid="stButtonGroup"] button { background:#fff !important; border:2px solid transparent !important; border-radius:16px !important; padding:.9rem 1.5rem !important; box-shadow:0 2px 10px rgba(20,18,31,.06); height:auto !important; min-height:0 !important; transition:all .15s; }
+div[data-testid="stButtonGroup"] button p, div[data-testid="stButtonGroup"] button span { font-size:1.2rem !important; font-weight:500; line-height:1.3; }
+div[data-testid="stButtonGroup"] button:hover { border-color:var(--yellow) !important; }
+div[data-testid="stButtonGroup"] button[aria-checked="true"], div[data-testid="stButtonGroup"] button[aria-pressed="true"], div[data-testid="stButtonGroup"] button[data-selected="true"] { border-color:var(--blue) !important; background:#F1F5FF !important; }
 
 /* Tekstvelden */
 div[data-testid="stTextArea"] textarea { font-size:1.25rem; line-height:1.5; min-height:220px; border-radius:18px; border:2px solid transparent; background:#fff; padding:1.2rem 1.4rem; box-shadow:0 2px 10px rgba(20,18,31,.06); }
@@ -251,7 +264,7 @@ if "stap" not in st.session_state:
     st.session_state.antwoorden = []
     st.session_state.advies = None
     st.session_state.extra_info = {}  # naam studie -> tekst met extra info
-    st.session_state.diploma = None   # Mavo / Havo / Vwo / Anders
+    st.session_state.diploma = None   # VMBO / Havo / Vwo / Anders
     st.session_state.profiel = None   # alleen ingevuld bij Havo/Vwo
     st.session_state.niveaus = []     # gekozen opleidingsniveaus (MBO / HBO / WO)
 
@@ -266,6 +279,18 @@ def actieve_vragen():
             continue
         uit.append(v)
     return uit
+
+
+def overzicht_tekst():
+    """Antwoorden van de leerling, gegroepeerd per deel van de vragenlijst."""
+    regels, huidig = [], None
+    for a in st.session_state.antwoorden:
+        if a.get("deel") != huidig:
+            huidig = a.get("deel")
+            if huidig:
+                regels.append(f"\n[{huidig}]")
+        regels.append(f"- {a['vraag']} → {a['antwoord']}")
+    return "\n".join(regels).strip()
 
 
 def niveau_tekst():
@@ -286,7 +311,7 @@ def achtergrond_tekst():
 
 def sla_antwoord_op(vraag, tekst, ruwe_waarde):
     """Bewaart het antwoord en gaat naar de volgende vraag."""
-    st.session_state.antwoorden.append({"vraag": vraag["tekst"], "antwoord": tekst})
+    st.session_state.antwoorden.append({"vraag": vraag["tekst"], "antwoord": tekst, "deel": vraag.get("deel", "")})
     if vraag.get("slaat_op"):
         st.session_state[vraag["slaat_op"]] = ruwe_waarde
     st.session_state.stap += 1
@@ -331,7 +356,7 @@ MAX_VERVOLGVRAGEN = 10
 
 def beantwoord_vervolgvraag(vraag):
     """Laat de AI een vervolgvraag beantwoorden, met de antwoorden, het advies en het gesprek als context."""
-    overzicht = "\n".join(f"- {a['vraag']} → {a['antwoord']}" for a in st.session_state.antwoorden)
+    overzicht = overzicht_tekst()
     geschiedenis = "\n".join(
         f"{'Leerling' if b['rol'] == 'user' else 'Studiebot'}: {b['tekst']}"
         for b in st.session_state.chat[-8:]) or "(nog geen eerder gesprek)"
@@ -389,9 +414,9 @@ st.markdown("""
 if st.session_state.stap == -1:
     st.markdown("""
     <div class="welkom">
-        <h1>Ontdek welke studie <span class="hl">echt</span> bij je past.</h1>
-        <p>Je krijgt ongeveer 10 vragen: eerst over je huidige opleiding en wat je wilt gaan doen,
-        daarna over hoe je denkt, werkt en wat je drijft. Aan het eind denkt de AI vrij na over welke opleidingen het beste passen.</p>
+        <h1>Ontdek welke studie echt bij je past.</h1>
+        <p>Je krijgt ongeveer 30 vragen in zes delen: je situatie, je interesses, waar je goed in bent, hoe je werkt,
+        wat je drijft en wat praktisch voor je telt. Reken op ongeveer 15 minuten. Aan het eind denkt de AI vrij na over welke opleidingen het beste passen.</p>
         <p class="klein">Je antwoorden worden alleen gebruikt om je advies te maken en worden niet door Studiebot
         opgeslagen. Voor het advies worden ze wel naar Google (Gemini) gestuurd.</p>
     </div>
@@ -413,15 +438,26 @@ elif st.session_state.stap < len(actief):
     col_stepper, col_vraag = st.columns([1, 4])
 
     with col_stepper:
-        stepper_html = ""
+        delen, eerste = [], {}
         for i, v in enumerate(actief):
-            status = "done" if i < st.session_state.stap else ("active" if i == st.session_state.stap else "todo")
-            teken = "✓" if status == "done" else str(i + 1)
+            d = v.get("deel", "")
+            if d not in eerste:
+                eerste[d] = i
+                delen.append(d)
+        stepper_html = ""
+        for n, d in enumerate(delen):
+            idx = [i for i, v in enumerate(actief) if v.get("deel", "") == d]
+            if st.session_state.stap > max(idx):
+                status = "done"
+            elif st.session_state.stap >= min(idx):
+                status = "active"
+            else:
+                status = "todo"
+            teken = "✓" if status == "done" else str(n + 1)
             stepper_html += f"""
             <div class="step-item {status}">
                 <div class="step-dot">{teken}</div>
-                <div class="step-line"></div>
-                <div class="step-label-text">Vraag {i + 1}</div>
+                <div class="step-label-text">{html.escape(d)}</div>
             </div>
             """
         st.markdown(stepper_html, unsafe_allow_html=True)
@@ -431,7 +467,7 @@ elif st.session_state.stap < len(actief):
         widget_key = f"vraag_{vraag['tekst']}"
         pct = int(100 * st.session_state.stap / len(actief))
         st.markdown(f'<div class="voortgang"><div style="width:{pct}%"></div></div>'
-                    f'<span class="vraag-label">Vraag {st.session_state.stap + 1} van {len(actief)}</span>'
+                    f'<span class="vraag-label">{html.escape(vraag.get("deel", ""))} · Vraag {st.session_state.stap + 1} van {len(actief)}</span>'
                     f'<div class="question-card"><h3>{html.escape(vraag["tekst"])}</h3></div>', unsafe_allow_html=True)
 
         if vraag["type"] == "multi":
@@ -461,7 +497,7 @@ elif st.session_state.stap < len(actief):
 # ---------- AI-aanroep voor het advies ----------
 elif st.session_state.advies is None:
     with st.spinner("De AI denkt na over jouw studieadvies..."):
-        overzicht = "\n".join(f"- {a['vraag']} → {a['antwoord']}" for a in st.session_state.antwoorden)
+        overzicht = overzicht_tekst()
 
         prompt = f"""Een leerling heeft de volgende vragen beantwoord met het oog op een studiekeuze:
 
@@ -471,13 +507,17 @@ Denk volledig zelfstandig na over welke vervolgopleidingen (in Nederland) het be
 aansluiten bij deze specifieke antwoorden. Gebruik GEEN vooraf vastgestelde lijst van
 opleidingen — bedenk zelf de meest logische en best onderbouwde opties.
 
+De vragen zijn ingedeeld in delen: situatie, interesses, kwaliteiten, werkstijl, drijfveren en
+praktische wensen. Weeg alle delen mee en verwijs in je redenen naar antwoorden uit verschillende delen.
+Praktische wensen (reisafstand, studieduur) zijn randvoorwaarden en geen hoofdreden.
+
 BELANGRIJK 1: de leerling wil uitsluitend opleidingen op het niveau {niveau_tekst()} overwegen.
 Beveel dus NOOIT een opleiding aan op een ander niveau, ook niet als die theoretisch beter
 zou passen. Bij MBO gaat het om opleidingen op MBO-niveau 2, 3 of 4 (noem het niveau erbij).
 
 BELANGRIJK 2: de leerling zit nu op: {achtergrond_tekst()}. Houd rekening met toelaatbaarheid.
 Als een gekozen niveau niet rechtstreeks bereikbaar is vanuit dit diploma (bijvoorbeeld WO
-vanaf mavo), beveel dan toch opleidingen op het gekozen niveau aan, maar benoem kort welke
+vanaf vmbo), beveel dan toch opleidingen op het gekozen niveau aan, maar benoem kort welke
 route daarvoor nodig is (zoals eerst MBO-4 of havo).
 
 Geef een top {TOP_N}, gesorteerd van beste naar minste match. Houd je EXACT aan dit formaat per opleiding:
