@@ -134,7 +134,7 @@ vragen = [
     {'type': 'keuze', 'deel': 'Hoe werk je', 'tekst': 'Hoe vind je het om voor een groep te staan, bijvoorbeeld bij een presentatie?', 'opties': ['Dat vind ik prettig', 'Dat gaat wel', 'Dat vermijd ik liever']},
     {'type': 'keuze', 'deel': 'Wat drijft je', 'tekst': 'Welke uitspraak past het best bij jou?', 'opties': ['Ik wil snel resultaat zien', 'Ik wil tot op de bodem begrijpen hoe iets werkt', 'Ik wil vooral dat mensen zich beter voelen door wat ik doe']},
     {'type': 'keuze', 'deel': 'Wat drijft je', 'tekst': 'Wat is voor jou het belangrijkst in een baan?', 'opties': ['Een goed salaris', 'Werk dat iets betekent voor anderen', 'Een goede balans tussen werk en privé', 'Veel kunnen leren en groeien', 'Zekerheid en een vaste baan']},
-    {'type': 'multi', 'deel': 'Wat drijft je', 'tekst': 'Wat voor werk of werkdag spreekt je aan?', 'opties': ['Elke dag iets anders, met nieuwe uitdagingen', 'Een vaste structuur en duidelijke taken', 'Veel contact met mensen', 'Zelfstandig werken aan een eigen taak', 'Buiten of op locatie werken', 'Achter een computer of op kantoor werken', 'Creatieve vrijheid om zelf iets te bedenken', 'Leiding geven aan anderen', 'Met je handen of apparatuur werken'], 'hulp': 'Kies er zoveel als je wilt.'},
+    {'type': 'multi', 'deel': 'Wat drijft je', 'tekst': 'Wat voor werk of werkdag spreekt je aan?', 'opties': ['Elke dag iets anders, met nieuwe uitdagingen', 'Een vaste structuur en duidelijke taken', 'Veel contact met mensen', 'Zelfstandig werken aan een eigen taak', 'Op kantoor werken', 'Veel buiten werken', 'Achter een computer werken', 'Creatieve vrijheid om zelf iets te bedenken', 'Leiding geven aan anderen', 'Met je handen of apparatuur werken'], 'hulp': 'Kies er zoveel als je wilt.'},
     {'type': 'keuze', 'deel': 'Wat drijft je', 'tekst': 'Wat weegt voor jou het zwaarst bij je studiekeuze?', 'opties': ['Dat ik de studie echt leuk vind', 'Dat ik daarna makkelijk een baan vind', 'Dat ik er goed mee kan verdienen', 'Dat de studie me uitdaagt', 'Dat ik daarna veel verschillende kanten op kan']},
     {'type': 'open', 'deel': 'Wat drijft je', 'tekst': 'Hoe zie je jezelf over tien jaar, qua werk en leven?'},
     {'type': 'keuze', 'deel': 'Praktisch', 'tekst': 'Hoe lang wil je ongeveer studeren?', 'opties': ['Zo kort mogelijk', 'Ongeveer vier jaar', 'Langer is prima, als het past']},
@@ -227,6 +227,46 @@ a[data-testid="stBaseLinkButton-primary"] { background:var(--pink); border:none;
 .startpunt { background:rgba(255,255,255,.12); border-radius:14px; padding:.7rem 1rem; margin-top:.9rem; }
 .meer-link { background:#fff; border-radius:18px; padding:1.1rem 1.5rem; margin:1.2rem 0; box-shadow:0 2px 10px rgba(20,18,31,.06); }
 .meer-link a { color:var(--blue); font-weight:600; font-size:1.05rem; }
+.chat-hero { text-align:center; padding:2vh 0 1rem 0; }
+.chat-hero h2 { font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(2.2rem,4.2vw,3.4rem); letter-spacing:-.02em; margin:0 0 .8rem 0; color:var(--ink); }
+.chat-hero .chat-uitleg { font-size:1.2rem; line-height:1.55; color:#2B2838; max-width:46rem; margin:0 auto !important; text-align:center !important; }
+.chat-balk { display:flex; align-items:baseline; justify-content:space-between; margin:.2rem 0 1rem 0; }
+.chat-balk h3 { font-family:'Bricolage Grotesque',sans-serif; font-size:1.9rem !important; margin:0 !important; padding:0 !important; color:var(--ink) !important; }
+.chat-balk span { color:var(--muted); font-size:1rem; }
+.chat-klein { text-align:center; color:var(--muted); font-size:.9rem; margin-top:1rem; }
+.voorbeeld-kop { color:var(--muted); font-size:1rem; margin:1.2rem 0 .2rem 0; text-align:center; }
+.aanbeveling { background:#FFF0B8; border-radius:20px; padding:1.3rem 1.7rem; margin:1.6rem 0 .6rem 0; }
+.aanbeveling h4 { font-family:'Bricolage Grotesque',sans-serif; margin:0 0 .4rem 0; font-size:1.4rem; }
+.aanbeveling p { color:#2B2838; margin:.2rem 0; font-size:1.05rem; }
+[role="tablist"] { gap:.4rem; border-bottom:2px solid #EADFC0 !important; }
+[role="tab"] { padding:.8rem 1.3rem !important; }
+[role="tab"] p { font-size:1.2rem !important; font-weight:600 !important; }
+[role="tab"][aria-selected="true"] p { color:var(--blue) !important; }
+[role="tab"] .react-aria-SelectionIndicator, div[data-baseweb="tab-highlight"] { background:var(--blue) !important; height:3px !important; }
+div[data-baseweb="tab-border"] { display:none; }
+[role="tabpanel"] { padding-top:1.2rem; min-height:62vh; }
+.st-key-opnieuw_rij { height:0 !important; min-height:0; overflow:visible; position:relative; z-index:5; }
+.st-key-opnieuw_rij > div { position:absolute; right:0; top:0; width:auto !important; }
+.st-key-opnieuw_rij button { background:#fff !important; color:var(--ink) !important; border:2px solid #EADFC0 !important; box-shadow:none !important; padding:.3rem 1.1rem !important; margin-top:.5rem; border-radius:12px !important; transform:none !important; }
+.st-key-opnieuw_rij button p { font-size:1rem !important; font-weight:600 !important; }
+.st-key-opnieuw_rij button:hover { border-color:var(--yellow) !important; background:#fff !important; }
+.st-key-voorbeeld_rij { max-width:46rem; margin:0 auto; }
+.st-key-voorbeeld_rij [data-testid="stElementContainer"], .st-key-voorbeeld_rij [data-testid="stButton"] { width:100% !important; }
+div[data-testid="stForm"] [data-testid="stHorizontalBlock"] { align-items:center; }
+.st-key-voorbeeld_rij button { background:transparent !important; box-shadow:none !important; color:#4A4660 !important; border:none !important; border-bottom:1px solid #EADFC0 !important; border-radius:0 !important; width:100%; padding:.9rem .4rem !important; transform:none !important; }
+.st-key-voorbeeld_rij button > div { justify-content:flex-start !important; width:100%; }
+.st-key-voorbeeld_rij button p { font-size:1.15rem !important; font-weight:500 !important; text-align:left !important; }
+.st-key-voorbeeld_rij button:hover { color:var(--ink) !important; background:#FFF0B8 !important; }
+div[data-testid="stForm"] { border:none !important; padding:0 !important; max-width:56rem; margin:0 auto; }
+div[data-testid="stForm"] [data-testid="stTextInputRootElement"], div[data-testid="stForm"] div[data-baseweb="input"], div[data-testid="stForm"] div[data-baseweb="base-input"] { border-radius:999px !important; background:#fff !important; border:2px solid transparent !important; box-shadow:0 4px 18px rgba(20,18,31,.10); }
+div[data-testid="stForm"] [data-testid="stTextInputRootElement"]:focus-within { border-color:var(--blue) !important; }
+div[data-testid="stForm"] input { font-size:1.25rem !important; padding:1.1rem 1.7rem !important; border:none !important; background:transparent !important; box-shadow:none !important; }
+div[data-testid="stForm"] button { border-radius:999px !important; padding:1rem 1rem !important; }
+div[data-testid="stLinkButton"] { display:flex; justify-content:center; margin-top:1.2rem; }
+div[data-testid="stLinkButton"] a { background:var(--blue) !important; color:#fff !important; border:none !important; border-radius:14px !important; padding:.9rem 2.6rem !important; box-shadow:0 4px 14px rgba(59,107,255,.28); }
+div[data-testid="stLinkButton"] a p { font-size:1.2rem !important; font-weight:600 !important; color:#fff !important; }
+.advies-intro { padding:1.3rem 2rem !important; margin-bottom:.8rem !important; }
+.advies-intro h3 { font-size:1.7rem !important; }
 .advies-intro { background:var(--ink); color:#fff; border-radius:24px; padding:1.8rem 2.2rem; margin-bottom:1.4rem; }
 .advies-intro h3 { font-family:'Bricolage Grotesque',sans-serif; font-size:2rem; margin:0 0 .5rem 0; color:#fff; }
 .advies-intro p { color:#E6E3F0; margin:.3rem 0; font-size:1.05rem; }
@@ -635,170 +675,193 @@ else:
     st.markdown(f'<div class="advies-intro"><h3>Jouw studieadvies</h3>'
                 f'<p>Huidig niveau: <strong>{achtergrond_tekst()}</strong><br>'
                 f'Gekozen opleidingsniveau: <strong>{niveau_tekst()}</strong></p>'
-                f'{markdown_naar_html(intro) if intro else ""}'
-                f'<p class="startpunt"><strong>Dit is een startpunt, geen eindoordeel.</strong> Een AI kan een goede eerste richting geven, '
-                f'maar kan ook fouten maken. Nuanceer de uitkomst zelf: lees over de opleidingen, praat met mensen en ga naar open dagen.</p></div>',
+                f'{markdown_naar_html(intro) if intro else ""}</div>',
                 unsafe_allow_html=True)
 
-    for i, studie in enumerate(studies):
-        inhoud = studie['inhoud']
-        score = None
-        m = re.search(r'^\s*\**\s*Match:?\s*\**\s*(\d{1,3})\s*(?:/\s*100|%)?\s*\**\s*$', inhoud, flags=re.MULTILINE | re.IGNORECASE)
-        if m:
-            score = max(0, min(100, int(m.group(1))))
-            inhoud = (inhoud[:m.start()] + inhoud[m.end():]).strip()
-        match_html = ""
-        if score is not None:
-            match_html = (f'<div class="match-rij"><span class="match-score">Match {score}/100</span>'
-                          f'<div class="match-balk"><div class="match-vulling" style="width:{score}%"></div></div></div>')
-        st.markdown(f"""
-        <div class="studie-card c{i % 3}">
-            <h4>{html.escape(studie['naam'])}</h4>
-            {match_html}
-            {markdown_naar_html(inhoud)}
-            <p class="bronnen"><a href="{html.escape("https://www.google.com/search?q=" + urllib.parse.quote_plus(studie['naam'] + " studiekeuze123"))}" target="_blank">Bekijk deze opleiding via Studiekeuze123 (zoeken)</a></p>
-        </div>
-        """, unsafe_allow_html=True)
+    with st.container(key="opnieuw_rij"):
+        if st.button("Opnieuw beginnen", key="opnieuw"):
+            st.session_state.stap = -1
+            st.session_state.antwoorden = []
+            st.session_state.advies = None
+            st.session_state.extra_info = {}
+            st.session_state.diploma = None
+            st.session_state.profiel = None
+            st.session_state.niveaus = []
+            st.session_state.niveau_breed = False
+            st.session_state.chat = []
+            st.rerun()
 
-        if st.button(f"Meer info over {studie['naam']}", key=f"info_btn_{i}"):
-            with st.spinner("Praktische info opzoeken..."):
-                vandaag = datetime.date.today().strftime("%d-%m-%Y")
-                basis = f"""voor de opleiding "{studie['naam']}" in Nederland, voor een scholier die uitsluitend
-opleidingen op niveau {niveau_tekst()} overweegt (ga dus alleen in op dit niveau).
-De leerling zit nu op: {achtergrond_tekst()}."""
-                punten_1_2 = f"""1. In welke Nederlandse steden deze opleiding op dit niveau wordt aangeboden
-   (bij MBO: bij welke ROC's).
-2. Hoe toegankelijk de opleiding is (bijvoorbeeld vrije instroom, decentrale selectie,
-   numerus fixus) en de toelatingseisen (vooropleiding, vakken). Ga specifiek in op wat dit
-   betekent voor een leerling met {achtergrond_tekst()}: is directe toelating mogelijk, of is
-   een tussenstap nodig?"""
-                info_prompt = f"""Vandaag is het {vandaag}. Zoek via Google actuele, betrouwbare informatie op {basis}
-Gebruik bij voorkeur officiële bronnen (websites van hogescholen, universiteiten, ROC's,
-Studiekeuze123, DUO).
+    tab_advies, tab_chat, tab_feedback = st.tabs(["Advies", "Chatbot voor vervolgvragen", "Geef je feedback"])
 
-Geef kort en praktisch, zakelijk en zonder inleiding:
-{punten_1_2}
-3. De eerstvolgende open dagen. Noem een open dag ALLEEN met instelling en datum als je die
-   zelf op een officiële site hebt gevonden. Verzin of raad nooit een datum en schrijf nooit
-   dat je een website hebt geraadpleegd als dat niet zo is. Vind je ze niet, zeg dat dan
-   en noem alleen de gebruikelijke periode.
+    with tab_advies:
+        for i, studie in enumerate(studies):
+            inhoud = studie['inhoud']
+            score = None
+            m = re.search(r'^\s*\**\s*Match:?\s*\**\s*(\d{1,3})\s*(?:/\s*100|%)?\s*\**\s*$', inhoud, flags=re.MULTILINE | re.IGNORECASE)
+            if m:
+                score = max(0, min(100, int(m.group(1))))
+                inhoud = (inhoud[:m.start()] + inhoud[m.end():]).strip()
+            match_html = ""
+            if score is not None:
+                match_html = (f'<div class="match-rij"><span class="match-score">Match {score}/100</span>'
+                              f'<div class="match-balk"><div class="match-vulling" style="width:{score}%"></div></div></div>')
+            st.markdown(f"""
+            <div class="studie-card c{i % 3}">
+                <h4>{html.escape(studie['naam'])}</h4>
+                {match_html}
+                {markdown_naar_html(inhoud)}
+                <p class="bronnen"><a href="{html.escape("https://www.google.com/search?q=" + urllib.parse.quote_plus(studie['naam'] + " studiekeuze123"))}" target="_blank">Bekijk deze opleiding via Studiekeuze123 (zoeken)</a></p>
+            </div>
+            """, unsafe_allow_html=True)
 
-Sluit af met één korte zin dat de leerling toelatingseisen en data altijd moet checken op de
-officiële website van de instelling."""
-                veilige_prompt = f"""Geef beknopte, praktische informatie {basis}
-Schrijf zakelijk en direct, zonder inleiding, complimenten of uitroeptekens.
-Je kunt NIET op internet zoeken; antwoord alleen uit je eigen kennis.
+            if st.button(f"Meer info over {studie['naam']}", key=f"info_btn_{i}"):
+                with st.spinner("Praktische info opzoeken..."):
+                    vandaag = datetime.date.today().strftime("%d-%m-%Y")
+                    basis = f"""voor de opleiding "{studie['naam']}" in Nederland, voor een scholier die uitsluitend
+    opleidingen op niveau {niveau_tekst()} overweegt (ga dus alleen in op dit niveau).
+    De leerling zit nu op: {achtergrond_tekst()}."""
+                    punten_1_2 = f"""1. In welke Nederlandse steden deze opleiding op dit niveau wordt aangeboden
+       (bij MBO: bij welke ROC's).
+    2. Hoe toegankelijk de opleiding is (bijvoorbeeld vrije instroom, decentrale selectie,
+       numerus fixus) en de toelatingseisen (vooropleiding, vakken). Ga specifiek in op wat dit
+       betekent voor een leerling met {achtergrond_tekst()}: is directe toelating mogelijk, of is
+       een tussenstap nodig?"""
+                    info_prompt = f"""Vandaag is het {vandaag}. Zoek via Google actuele, betrouwbare informatie op {basis}
+    Gebruik bij voorkeur officiële bronnen (websites van hogescholen, universiteiten, ROC's,
+    Studiekeuze123, DUO).
 
-{punten_1_2}
-3. In welke periode van het jaar open dagen voor dit soort opleiding doorgaans plaatsvinden
-   (bijvoorbeeld: najaar en voorjaar). Noem GEEN exacte data, GEEN instellingen met datums,
-   en schrijf nooit dat je een website hebt geraadpleegd of dat gegevens actueel zijn.
+    Geef kort en praktisch, zakelijk en zonder inleiding:
+    {punten_1_2}
+    3. De eerstvolgende open dagen. Noem een open dag ALLEEN met instelling en datum als je die
+       zelf op een officiële site hebt gevonden. Verzin of raad nooit een datum en schrijf nooit
+       dat je een website hebt geraadpleegd als dat niet zo is. Vind je ze niet, zeg dat dan
+       en noem alleen de gebruikelijke periode.
 
-Sluit af met één korte zin dat exacte toelatingseisen en open-dagdata per instelling en per
-jaar verschillen, en dat de leerling dit altijd moet checken op de officiële website."""
-                try:
-                    tekst, bronnen, live, fout = vraag_gemini(info_prompt, zoeken=True, veilige_prompt=veilige_prompt)
-                    st.session_state.extra_info[studie['naam']] = {
-                        "tekst": tekst, "bronnen": bronnen, "live": live, "zoekfout": fout}
-                except Exception as e:
-                    st.session_state.extra_info[studie['naam']] = {
-                        "tekst": ("Kon deze info nu niet ophalen (server overbelast). Probeer het zo nog eens.\n\n"
-                                  f"Technische foutmelding: {e}"),
-                        "bronnen": [], "live": False, "zoekfout": ""}
+    Sluit af met één korte zin dat de leerling toelatingseisen en data altijd moet checken op de
+    officiële website van de instelling."""
+                    veilige_prompt = f"""Geef beknopte, praktische informatie {basis}
+    Schrijf zakelijk en direct, zonder inleiding, complimenten of uitroeptekens.
+    Je kunt NIET op internet zoeken; antwoord alleen uit je eigen kennis.
 
-        if studie['naam'] in st.session_state.extra_info:
-            info = st.session_state.extra_info[studie['naam']]
-            if info["live"]:
-                label = "🔎 Live opgezocht op het web. Check altijd even de officiële website."
-            else:
-                label = ("⚠️ Niet live gecontroleerd: dit komt uit de kennis van de AI en kan verouderd zijn. "
-                         "Open dagen zijn daarom niet getoond; check de website van de instelling.")
-                if info.get("zoekfout") and LIVE_ZOEKEN:
-                    label += f" (Zoeken mislukte: {html.escape(info['zoekfout'][:160])})"
-            bron_html = ""
-            if info["bronnen"]:
-                links = " · ".join(
-                    f'<a href="{html.escape(b["url"])}" target="_blank">'
-                    f'{html.escape(b["titel"])}</a>'
-                    for b in info["bronnen"])
-                bron_html = f'<p class="bronnen">Bronnen: {links}</p>'
-            if not info["live"]:
-                zoek_url = "https://www.google.com/search?q=" + urllib.parse.quote_plus(f"open dag {studie['naam']}")
-                bron_html = ('<p class="bronnen">Actuele open dagen en toelatingseisen: '
-                             '<a href="https://www.studiekeuze123.nl/open-dagen" target="_blank">Open dagenkalender Studiekeuze123</a>'
-                             f' · <a href="{zoek_url}" target="_blank">Zoek open dagen van deze opleiding</a></p>')
-            label_html = f'<p class="live-label">{label}</p>' if (info["live"] or LIVE_ZOEKEN) else ""
-            st.markdown(f'<div class="info-box">{label_html}'
-                        f'{markdown_naar_html(info["tekst"])}{bron_html}</div>', unsafe_allow_html=True)
+    {punten_1_2}
+    3. In welke periode van het jaar open dagen voor dit soort opleiding doorgaans plaatsvinden
+       (bijvoorbeeld: najaar en voorjaar). Noem GEEN exacte data, GEEN instellingen met datums,
+       en schrijf nooit dat je een website hebt geraadpleegd of dat gegevens actueel zijn.
 
-    # ---------- Overige opties (alleen naam en score) ----------
-    overig = []
-    for regel in overig_tekst.split("\n"):
-        m2 = re.match(r'^\s*[-*]?\s*(.+?)\s*\|\s*(\d{1,3})\s*%?\s*$', regel)
-        if m2:
-            sc = max(0, min(100, int(m2.group(2))))
-            if sc >= MIN_SCORE_EXTRA:
-                overig.append((m2.group(1).strip("* "), sc))
-    if overig:
-        items = "".join(f'<div class="overig-item"><span>{html.escape(n)}</span><span class="overig-score">{sc}</span></div>'
-                        for n, sc in overig[:EXTRA_N + 5])
-        st.markdown('<div class="overig-kop"><h4>Ook interessant</h4>'
-                    '<p>Alleen naam en indicatieve match (0 tot 100), zonder uitleg. '
-                    'Je kunt hieronder in de chat een vraag over deze opleidingen stellen.</p></div>'
-                    f'<div class="overig-grid">{items}</div>', unsafe_allow_html=True)
+    Sluit af met één korte zin dat exacte toelatingseisen en open-dagdata per instelling en per
+    jaar verschillen, en dat de leerling dit altijd moet checken op de officiële website."""
+                    try:
+                        tekst, bronnen, live, fout = vraag_gemini(info_prompt, zoeken=True, veilige_prompt=veilige_prompt)
+                        st.session_state.extra_info[studie['naam']] = {
+                            "tekst": tekst, "bronnen": bronnen, "live": live, "zoekfout": fout}
+                    except Exception as e:
+                        st.session_state.extra_info[studie['naam']] = {
+                            "tekst": ("Kon deze info nu niet ophalen (server overbelast). Probeer het zo nog eens.\n\n"
+                                      f"Technische foutmelding: {e}"),
+                            "bronnen": [], "live": False, "zoekfout": ""}
 
-    st.markdown('<div class="meer-link"><a href="https://www.studiekeuze123.nl/" target="_blank">'
-                'Bekijk meer opleidingen in deze richting op Studiekeuze123 →</a></div>', unsafe_allow_html=True)
+            if studie['naam'] in st.session_state.extra_info:
+                info = st.session_state.extra_info[studie['naam']]
+                if info["live"]:
+                    label = "🔎 Live opgezocht op het web. Check altijd even de officiële website."
+                else:
+                    label = ("⚠️ Niet live gecontroleerd: dit komt uit de kennis van de AI en kan verouderd zijn. "
+                             "Open dagen zijn daarom niet getoond; check de website van de instelling.")
+                    if info.get("zoekfout") and LIVE_ZOEKEN:
+                        label += f" (Zoeken mislukte: {html.escape(info['zoekfout'][:160])})"
+                bron_html = ""
+                if info["bronnen"]:
+                    links = " · ".join(
+                        f'<a href="{html.escape(b["url"])}" target="_blank">'
+                        f'{html.escape(b["titel"])}</a>'
+                        for b in info["bronnen"])
+                    bron_html = f'<p class="bronnen">Bronnen: {links}</p>'
+                if not info["live"]:
+                    zoek_url = "https://www.google.com/search?q=" + urllib.parse.quote_plus(f"open dag {studie['naam']}")
+                    bron_html = ('<p class="bronnen">Actuele open dagen en toelatingseisen: '
+                                 '<a href="https://www.studiekeuze123.nl/open-dagen" target="_blank">Open dagenkalender Studiekeuze123</a>'
+                                 f' · <a href="{zoek_url}" target="_blank">Zoek open dagen van deze opleiding</a></p>')
+                label_html = f'<p class="live-label">{label}</p>' if (info["live"] or LIVE_ZOEKEN) else ""
+                st.markdown(f'<div class="info-box">{label_html}'
+                            f'{markdown_naar_html(info["tekst"])}{bron_html}</div>', unsafe_allow_html=True)
 
-    # ---------- Vervolgvragen ----------
-    st.session_state.setdefault("chat", [])
-    st.markdown('<div class="chat-kop"><h4>Heb je een vraag over je advies?</h4>'
-                '<p>Vraag bijvoorbeeld waarom een studie bij je past, of wat de nadelen zijn. '
-                'Je vragen gaan, net als je antwoorden, naar Google (Gemini). Vul dus geen persoonlijke gegevens in.</p></div>',
-                unsafe_allow_html=True)
-    for bericht in st.session_state.chat:
-        if bericht["rol"] == "user":
-            inhoud = html.escape(bericht["tekst"]).replace("\n", "<br>")
-            st.markdown(f'<div class="bubbel-rij user"><div class="bubbel">{inhoud}</div></div>', unsafe_allow_html=True)
+        # ---------- Overige opties (alleen naam en score) ----------
+        overig = []
+        for regel in overig_tekst.split("\n"):
+            m2 = re.match(r'^\s*[-*]?\s*(.+?)\s*\|\s*(\d{1,3})\s*%?\s*$', regel)
+            if m2:
+                sc = max(0, min(100, int(m2.group(2))))
+                if sc >= MIN_SCORE_EXTRA:
+                    overig.append((m2.group(1).strip("* "), sc))
+        if overig:
+            items = "".join(f'<div class="overig-item"><span>{html.escape(n)}</span><span class="overig-score">{sc}</span></div>'
+                            for n, sc in overig[:EXTRA_N + 5])
+            st.markdown('<div class="overig-kop"><h4>Ook interessant</h4>'
+                        '<p>Alleen naam en indicatieve match (0 tot 100), zonder uitleg. '
+                        'Je kunt hieronder in de chat een vraag over deze opleidingen stellen.</p></div>'
+                        f'<div class="overig-grid">{items}</div>', unsafe_allow_html=True)
+
+        st.markdown('<div class="meer-link"><a href="https://www.studiekeuze123.nl/" target="_blank">'
+                    'Bekijk meer opleidingen in deze richting op Studiekeuze123 →</a></div>', unsafe_allow_html=True)
+
+
+        st.markdown('<div class="aanbeveling"><h4>Praat verder met de chatbot</h4>'
+                    '<p>Wij raden aan om nog verder te praten met de chatbot, om te begrijpen waarom dit advies is gegeven en wat het voor jou betekent. '
+                    'Open hiervoor het tabblad <strong>Chatbot voor vervolgvragen</strong> bovenaan.</p></div>', unsafe_allow_html=True)
+
+
+    with tab_chat:
+        st.session_state.setdefault("chat", [])
+        aantal_vragen = sum(1 for b in st.session_state.chat if b["rol"] == "user")
+        nog_vrij = MAX_VERVOLGVRAGEN - aantal_vragen
+        leeg = not st.session_state.chat
+
+        if leeg:
+            st.markdown('<div class="chat-hero"><h2>Heb je een vraag over je advies?</h2>'
+                        '<p class="chat-uitleg">Hier kun je je studieadvies bespreken met de chatbot. De chatbot kent jouw antwoorden en de opleidingen uit je advies. '
+                        'Vraag bijvoorbeeld waarom een opleiding bij je past, wat de nadelen zijn of wat het verschil is tussen twee opleidingen.</p></div>',
+                        unsafe_allow_html=True)
         else:
-            inhoud = markdown_naar_html(html.escape(bericht["tekst"]))
-            st.markdown(f'<div class="bubbel-rij bot"><div class="bubbel">{inhoud}</div></div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="chat-balk"><h3>Chat over je advies</h3><span>{aantal_vragen} van {MAX_VERVOLGVRAGEN} vragen gesteld</span></div>',
+                        unsafe_allow_html=True)
+            for bericht in st.session_state.chat:
+                if bericht["rol"] == "user":
+                    inhoud = html.escape(bericht["tekst"]).replace("\n", "<br>")
+                    st.markdown(f'<div class="bubbel-rij user"><div class="bubbel">{inhoud}</div></div>', unsafe_allow_html=True)
+                else:
+                    inhoud = markdown_naar_html(html.escape(bericht["tekst"]))
+                    st.markdown(f'<div class="bubbel-rij bot"><div class="bubbel">{inhoud}</div></div>', unsafe_allow_html=True)
 
-    aantal_vragen = sum(1 for b in st.session_state.chat if b["rol"] == "user")
-    if aantal_vragen >= MAX_VERVOLGVRAGEN:
-        st.info("Je hebt het maximum van 10 vervolgvragen bereikt. Begin opnieuw voor een nieuw advies.")
-    else:
-        if not st.session_state.chat:
-            voorbeelden = ["Waarom staat nummer 1 bovenaan?",
-                           "Wat zijn de nadelen van mijn nummer 1?",
-                           "Welke van de drie is het haalbaarst voor mij?"]
-            kolommen = st.columns(len(voorbeelden))
-            for kolom, tekst in zip(kolommen, voorbeelden):
-                if kolom.button(tekst, key=f"voorbeeld_{tekst}"):
-                    stel_vraag(tekst)
-        with st.form("vervolgvraag", clear_on_submit=True):
-            nieuwe_vraag = st.text_input("Jouw vraag", max_chars=500, label_visibility="collapsed",
-                                         placeholder="Typ hier je vraag over je advies...")
-            verstuurd = st.form_submit_button("Stel je vraag")
-        if verstuurd:
-            stel_vraag(nieuwe_vraag)
-    if st.session_state.get("chat_fout"):
-        st.warning(st.session_state.pop("chat_fout"))
+        if nog_vrij <= 0:
+            st.info("Je hebt het maximum van 10 vervolgvragen bereikt. Begin opnieuw voor een nieuw advies.")
+        else:
+            with st.form("vervolgvraag", clear_on_submit=True):
+                k1, k2 = st.columns([8, 1.3])
+                nieuwe_vraag = k1.text_input("Jouw vraag", max_chars=500, label_visibility="collapsed",
+                                             placeholder="Stel een vraag over je advies...")
+                verstuurd = k2.form_submit_button("Verstuur")
+            if verstuurd:
+                stel_vraag(nieuwe_vraag)
+            if leeg:
+                with st.container(key="voorbeeld_rij"):
+                    st.markdown('<p class="voorbeeld-kop">Of begin met een van deze vragen</p>', unsafe_allow_html=True)
+                    for tekst in ["Waarom staat nummer 1 bovenaan?",
+                                  "Wat zijn de nadelen van mijn nummer 1?",
+                                  "Welke van de drie is het haalbaarst voor mij?",
+                                  "Wat is het verschil tussen mijn nummer 1 en nummer 2?"]:
+                        if st.button("→  " + tekst, key=f"voorbeeld_{tekst}"):
+                            stel_vraag(tekst)
+            st.markdown('<p class="chat-klein">Je vragen gaan, net als je antwoorden, naar Google (Gemini). Vul dus geen persoonlijke gegevens in.</p>',
+                        unsafe_allow_html=True)
+        if st.session_state.get("chat_fout"):
+            st.warning(st.session_state.pop("chat_fout"))
 
-    formulier_url = geheim("FORMULIER_URL")
-    if formulier_url:
-        st.markdown('<div class="feedback-card"><h4>Help mijn onderzoek</h4><p>Past dit advies bij je? Beantwoord een paar korte vragen (ongeveer 2 minuten). Het formulier is anoniem en bevat jouw antwoorden op de vragen niet.</p></div>', unsafe_allow_html=True)
-        st.link_button("Geef je mening", formulier_url, type="primary")
-
-    st.write("")
-    if st.button("Opnieuw beginnen"):
-        st.session_state.stap = -1
-        st.session_state.antwoorden = []
-        st.session_state.advies = None
-        st.session_state.extra_info = {}
-        st.session_state.diploma = None
-        st.session_state.profiel = None
-        st.session_state.niveaus = []
-        st.session_state.niveau_breed = False
-        st.session_state.chat = []
-        st.rerun()
+    with tab_feedback:
+        formulier_url = geheim("FORMULIER_URL")
+        st.markdown('<div class="chat-hero"><h2>Help mijn onderzoek</h2>'
+                    '<p class="chat-uitleg">Past dit advies bij je? Beantwoord een paar korte vragen (ongeveer 2 minuten). '
+                    'Het formulier is anoniem en bevat jouw antwoorden op de vragen niet. Jouw mening telt echt mee.</p></div>',
+                    unsafe_allow_html=True)
+        if formulier_url:
+            _l, _m, _r = st.columns([2, 1.2, 2])
+            _m.link_button("Geef je mening", formulier_url, type="primary", use_container_width=True)
