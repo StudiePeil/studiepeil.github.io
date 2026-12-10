@@ -138,7 +138,7 @@ vragen = [
     {'type': 'keuze', 'deel': 'Wat drijft je', 'tekst': 'Welke uitspraak past het best bij jou?', 'opties': ['Ik wil snel resultaat zien', 'Ik wil tot op de bodem begrijpen hoe iets werkt', 'Ik wil vooral dat mensen zich beter voelen door wat ik doe']},
     {'type': 'keuze', 'deel': 'Wat drijft je', 'tekst': 'Wat is voor jou het belangrijkst in een baan?', 'opties': ['Een goed salaris', 'Werk dat iets betekent voor anderen', 'Een goede balans tussen werk en privé', 'Veel kunnen leren en groeien', 'Zekerheid en een vaste baan']},
     {'type': 'multi', 'deel': 'Wat drijft je', 'tekst': 'Wat voor werk of werkdag spreekt je aan?', 'opties': ['Elke dag iets anders, met nieuwe uitdagingen', 'Een vaste structuur en duidelijke taken', 'Veel contact met mensen', 'Zelfstandig werken aan een eigen taak', 'Op kantoor werken', 'Veel buiten werken', 'Achter een computer werken', 'Creatieve vrijheid om zelf iets te bedenken', 'Leiding geven aan anderen', 'Met je handen of apparatuur werken'], 'hulp': 'Kies er zoveel als je wilt.'},
-    {'type': 'open', 'deel': 'Wat drijft je', 'tekst': 'Hoe zie je jezelf over tien jaar, qua werk en leven?'},
+    {'type': 'keuze', 'deel': 'Wat drijft je', 'tekst': 'Wat weegt voor jou het zwaarst bij je studiekeuze?', 'opties': ['Dat ik de studie echt leuk vind', 'Dat ik daarna makkelijk een baan vind', 'Dat ik er goed mee kan verdienen', 'Dat de studie me uitdaagt', 'Dat ik daarna veel verschillende kanten op kan']},
     {'type': 'keuze', 'deel': 'Praktisch', 'tekst': 'Hoe lang wil je ongeveer studeren?', 'opties': ['Zo kort mogelijk', 'Ongeveer vier jaar', 'Langer is prima, als het past']},
     {'type': 'keuze', 'deel': 'Praktisch', 'tekst': 'In welke taal wil je liefst studeren?', 'opties': ['Nederlands', 'Engels', 'Maakt me niet uit']},
     {'type': 'open', 'deel': 'Praktisch', 'tekst': 'Is er iets dat je zeker niet wilt doen in je studie of later werk? Schrijf anders: niets.'}
@@ -907,7 +907,7 @@ else:
 
     with tab_feedback:
         formulier_url = geheim("FORMULIER_URL")
-        st.markdown('<div class="chat-hero"><h2>Help ons onderzoek</h2>'
+        st.markdown('<div class="chat-hero"><h2>Help mijn onderzoek</h2>'
                     '<p class="chat-uitleg">Past dit advies bij je? Beantwoord een paar korte vragen (ongeveer 2 minuten). '
                     'Het formulier is anoniem en bevat jouw antwoorden op de vragen niet. Jouw mening telt echt mee.</p></div>',
                     unsafe_allow_html=True)
