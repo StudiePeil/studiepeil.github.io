@@ -907,7 +907,7 @@ else:
 
     with tab_feedback:
         formulier_url = geheim("FORMULIER_URL")
-        st.markdown('<div class="chat-hero"><h2>Help mijn onderzoek</h2>'
+        st.markdown('<div class="chat-hero"><h2>Help ons onderzoek</h2>'
                     '<p class="chat-uitleg">Past dit advies bij je? Beantwoord een paar korte vragen (ongeveer 2 minuten). '
                     'Het formulier is anoniem en bevat jouw antwoorden op de vragen niet. Jouw mening telt echt mee.</p></div>',
                     unsafe_allow_html=True)
