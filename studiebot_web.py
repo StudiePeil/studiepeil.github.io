@@ -9,7 +9,7 @@ import streamlit as st
 from google import genai
 from google.genai import types
 
-st.set_page_config(page_title="Studiebot", page_icon="🧭", layout="wide")
+st.set_page_config(page_title="StudiePeil", page_icon="🧭", layout="wide")
 
 def geheim(naam):
     """Leest een geheime instelling (zoals de API-key) uit .streamlit/secrets.toml
@@ -110,14 +110,13 @@ vragen = [
     {'type': 'keuze', 'deel': 'Jouw situatie', 'tekst': 'Op welk niveau zit je nu op school?', 'opties': ['VMBO', 'Havo', 'Vwo', 'Anders'], 'slaat_op': 'diploma'},
     {'type': 'keuze', 'deel': 'Jouw situatie', 'tekst': 'Welk profiel heb je (of kies je)?', 'opties': ['Cultuur & Maatschappij (C&M)', 'Economie & Maatschappij (E&M)', 'Natuur & Techniek (N&T)', 'Natuur & Gezondheid (N&G)', 'Anders'], 'slaat_op': 'profiel', 'alleen_bij_diploma': ['Havo', 'Vwo']},
     {'type': 'keuze', 'deel': 'Jouw situatie', 'tekst': 'Welke sector volg je (of kies je)?', 'opties': ['Techniek', 'Zorg en Welzijn', 'Economie', 'Landbouw (groen)', 'Anders'], 'slaat_op': 'profiel', 'alleen_bij_diploma': ['VMBO']},
-    {'type': 'multi', 'deel': 'Jouw situatie', 'tekst': 'Welk soort opleiding wil je overwegen?', 'opties': ['MBO', 'HBO', 'WO', 'Weet ik niet, kijk breed'], 'slaat_op': 'niveaus', 'hulp': 'MBO is praktisch en beroepsgericht. HBO is praktijkgericht, met stages. WO is gericht op theorie en onderzoek. Zit je op vwo? Dan hoef je niet per se WO te kiezen. Je kunt er meerdere kiezen. Bij "kijk breed" noemt het advies opleidingen van verschillende niveaus.'},
-    {'type': 'multi', 'deel': 'Jouw situatie', 'tekst': 'Welke schoolvakken vind je het leukst?', 'opties': ['Wiskunde', 'Natuurkunde of scheikunde', 'Biologie', 'Economie of bedrijfseconomie', 'Geschiedenis of maatschappijleer', 'Talen (Nederlands, Engels, andere talen)', 'Kunst, muziek of drama', 'Informatica', 'Lichamelijke opvoeding', 'Anders'], 'hulp': 'Kies er zoveel als je wilt.'},
+    {'type': 'multi', 'deel': 'Jouw situatie', 'tekst': 'Welke schoolvakken vind je het leukst?', 'opties': ['Wiskunde', 'Natuurkunde', 'Scheikunde', 'Biologie', 'Economie of bedrijfseconomie', 'Geschiedenis of maatschappijleer', 'Talen (Nederlands, Engels, andere talen)', 'Kunst, muziek of drama', 'Informatica', 'Lichamelijke opvoeding', 'Anders'], 'hulp': 'Kies er zoveel als je wilt.'},
     {'type': 'multi', 'deel': 'Interesses', 'tekst': 'Wat zou je als eerste doen op een dag zonder verplichtingen of schoolwerk?', 'opties': ['Sporten of buiten bewegen', 'Iets maken, bouwen of knutselen', 'Tekenen, schrijven of muziek maken', "Lezen of video's kijken om iets te leren", 'Koken of bakken', 'Iemand helpen of iets regelen voor anderen', 'Iets uitzoeken waar ik nieuwsgierig naar ben', 'Met dieren of in de natuur bezig zijn', 'Aan een eigen project of bijbaan werken'], 'hulp': 'Kies wat je het eerst zou doen. Je mag er meerdere kiezen.'},
     {'type': 'multi', 'deel': 'Interesses', 'tekst': 'Welke onderwerpen spreken je het meest aan?', 'opties': ['Gezondheid en zorg', 'Techniek en uitvinden', 'Computers en software', 'Mensen en gedrag', 'Geld en ondernemen', 'Recht en maatschappij', 'Natuur en milieu', 'Kunst en design', 'Media en communicatie', 'Onderwijs en opvoeding', 'Sport en bewegen', 'Wetenschap en onderzoek'], 'hulp': 'Kies de onderwerpen die het best bij je passen.'},
     {'type': 'multi', 'deel': 'Interesses', 'tekst': 'Waar word je enthousiast van?', 'opties': ['Nieuwe dingen bedenken of uitvinden', 'Uitzoeken hoe iets precies werkt', 'Mensen helpen of steunen', 'Iets moois of creatiefs maken', 'Een lastig probleem oplossen', 'Praten over maatschappelijke onderwerpen', 'Iets organiseren of leiden', 'Dingen verbeteren of efficiënter maken', 'Dieren, natuur of milieu'], 'hulp': 'Kies er zoveel als je wilt.'},
     {'type': 'keuze', 'deel': 'Interesses', 'tekst': 'Welke activiteit zou je het liefst doen?', 'opties': ['Iets repareren of bouwen', 'Iemand helpen met een probleem', 'Iets creatiefs maken, zoals een ontwerp of verhaal', 'Een onderzoek of plan uitwerken', 'Een groep aansturen']},
-    {'type': 'keuze', 'deel': 'Interesses', 'tekst': 'Waarmee of met wie werk je later het liefst?', 'opties': ['Met mensen', 'Met techniek en machines', 'Met cijfers en data', 'Met ideeën en creativiteit', 'Met dieren of de natuur', 'Een mix van deze dingen']},
-    {'type': 'multi', 'deel': 'Interesses', 'tekst': 'Welke vakken of onderwerpen vind je het minst leuk?', 'opties': ['Wiskunde', 'Natuurkunde of scheikunde', 'Biologie', 'Economie of bedrijfseconomie', 'Geschiedenis of maatschappijleer', 'Talen (Nederlands, Engels, andere talen)', 'Kunst, muziek of drama', 'Informatica', 'Lichamelijke opvoeding', 'Geen van deze'], 'hulp': 'Kies er zoveel als je wilt.'},
+    {'type': 'multi', 'deel': 'Interesses', 'tekst': 'Waarmee of met wie werk je later het liefst?', 'opties': ['Met mensen', 'Met techniek en machines', 'Met cijfers en data', 'Met ideeën en creativiteit', 'Met dieren of de natuur']},
+    {'type': 'multi', 'deel': 'Interesses', 'tekst': 'Welke vakken of onderwerpen vind je het minst leuk?', 'opties': ['Wiskunde', 'Natuurkunde', 'Scheikunde', 'Biologie', 'Economie of bedrijfseconomie', 'Geschiedenis of maatschappijleer', 'Talen (Nederlands, Engels, andere talen)', 'Kunst, muziek of drama', 'Informatica', 'Lichamelijke opvoeding', 'Geen van deze'], 'hulp': 'Kies er zoveel als je wilt.'},
     {'type': 'multi', 'deel': 'Interesses', 'tekst': 'Wat vind je prettig aan schoolwerk?', 'opties': ['Zelf iets bedenken of ontwerpen', 'Uitleg krijgen en daarna oefenen', 'Samenwerken in groepjes', 'Presentaties geven', 'Practica en experimenten', 'Lezen en schrijven', 'Rekenen en puzzelen', 'Praktijkopdrachten en stages', 'Niets in het bijzonder']},
     {'type': 'multi', 'deel': 'Interesses', 'tekst': 'Wat zou je graag beter willen begrijpen?', 'opties': ['Hoe het menselijk lichaam werkt', 'Hoe mensen denken en zich gedragen', 'Hoe technologie en AI werken', 'Hoe economie en geld werken', 'Hoe de samenleving en politiek werken', 'Hoe klimaat en natuur werken', 'Hoe bedrijven werken', 'Hoe kunst en cultuur ontstaan', 'Hoe gebouwen en machines worden gemaakt']},
     {'type': 'multi', 'deel': 'Interesses', 'tekst': 'Welke problemen zou je later willen helpen oplossen?', 'opties': ['Ziekte en gezondheid', 'Klimaat en milieu', 'Ongelijkheid en armoede', 'Veiligheid en criminaliteit', 'Eenzaamheid en mentale problemen', 'Onderwijs en kansen voor kinderen', 'Energie en verkeer', 'Voedsel en landbouw', 'Digitale veiligheid en technologie', 'Geen specifiek probleem']},
@@ -128,20 +127,20 @@ vragen = [
     {'type': 'keuze', 'deel': 'Waar ben je goed in', 'tekst': 'Hoe ga je om met een taak die je niet meteen begrijpt?', 'opties': ['Ik zoek het zelf helemaal uit', 'Ik vraag meteen hulp aan iemand', 'Ik zoek eerst online of in boeken en vraag daarna hulp', 'Ik laat het even liggen en probeer het later opnieuw', 'Ik werk het uit met een klasgenoot of vriend']},
     {'type': 'keuze', 'deel': 'Waar ben je goed in', 'tekst': 'Hoe gaat het je af met wiskunde en rekenen?', 'opties': ['Heel slecht', 'Slecht', 'Middelmatig', 'Goed', 'Heel goed']},
     {'type': 'keuze', 'deel': 'Waar ben je goed in', 'tekst': 'Hoe gaat het je af met taal en schrijven?', 'opties': ['Heel slecht', 'Slecht', 'Middelmatig', 'Goed', 'Heel goed']},
-    {'type': 'keuze', 'deel': 'Waar ben je goed in', 'tekst': 'Hoe leer je het liefst?', 'opties': ['Vooral theorie en lezen', 'Vooral praktisch bezig zijn', 'Een mix van beide']},
+    {'type': 'keuze', 'deel': 'Hoe werk je', 'tekst': 'Hoe leer je het liefst?', 'opties': ['Vooral theorie, lezen en zelf uitzoeken', 'Vooral praktisch bezig zijn en dingen doen', 'Een mix van beide']},
+    {'type': 'keuze', 'deel': 'Hoe werk je', 'tekst': 'Wat spreekt je meer aan in een opleiding?', 'opties': ['Zelf onderzoek doen en de theorie echt begrijpen', 'Leren door te doen, met stages en projecten', 'Een mix van beide'], 'hulp': 'Sommige opleidingen gaan vooral over theorie en onderzoek. Andere gaan vooral over praktijk en stages.'},
+    {'type': 'keuze', 'deel': 'Hoe werk je', 'tekst': 'Hoe vind je het om zelfstandig te werken, zonder vaste structuur?', 'opties': ['Prettig, ik plan en leer zelf', 'Gaat wel, met af en toe sturing', 'Liever duidelijke structuur en begeleiding']},
     {'type': 'keuze', 'deel': 'Hoe werk je', 'tekst': 'Als je in een team werkt, welke rol pak je het snelst?', 'opties': ['De aanjager die knopen doorhakt', 'De denker die het overzicht bewaakt', 'De verbinder die zorgt dat iedereen meedoet', 'De creatieveling die ideeën bedenkt', 'De uitvoerder die zorgt dat het af komt']},
     {'type': 'keuze', 'deel': 'Hoe werk je', 'tekst': 'Werk je liever alleen of samen?', 'opties': ['Liever alleen', 'Liever samen', 'Dat maakt me niet uit']},
-    {'type': 'open', 'deel': 'Hoe werk je', 'tekst': 'Hoe reageer je als het druk of stressvol wordt?'},
+    {'type': 'keuze', 'deel': 'Hoe werk je', 'tekst': 'Hoe reageer je als het druk of stressvol wordt?', 'opties': ['Ik blijf rustig en pak het stap voor stap aan', 'Ik werk juist beter onder druk', 'Ik raak gestrest, maar kom er meestal doorheen', 'Ik vraag hulp of overleg met anderen', 'Ik heb tijd nodig om even af te schakelen']},
     {'type': 'keuze', 'deel': 'Hoe werk je', 'tekst': 'Wat past het best bij hoe je werkt?', 'opties': ['Nauwkeurig en gedetailleerd', 'Snel en praktisch', 'Met overzicht en grote lijnen']},
     {'type': 'keuze', 'deel': 'Hoe werk je', 'tekst': 'Hoe vind je het om voor een groep te staan, bijvoorbeeld bij een presentatie?', 'opties': ['Dat vind ik prettig', 'Dat gaat wel', 'Dat vermijd ik liever']},
     {'type': 'keuze', 'deel': 'Wat drijft je', 'tekst': 'Welke uitspraak past het best bij jou?', 'opties': ['Ik wil snel resultaat zien', 'Ik wil tot op de bodem begrijpen hoe iets werkt', 'Ik wil vooral dat mensen zich beter voelen door wat ik doe']},
     {'type': 'keuze', 'deel': 'Wat drijft je', 'tekst': 'Wat is voor jou het belangrijkst in een baan?', 'opties': ['Een goed salaris', 'Werk dat iets betekent voor anderen', 'Een goede balans tussen werk en privé', 'Veel kunnen leren en groeien', 'Zekerheid en een vaste baan']},
     {'type': 'multi', 'deel': 'Wat drijft je', 'tekst': 'Wat voor werk of werkdag spreekt je aan?', 'opties': ['Elke dag iets anders, met nieuwe uitdagingen', 'Een vaste structuur en duidelijke taken', 'Veel contact met mensen', 'Zelfstandig werken aan een eigen taak', 'Op kantoor werken', 'Veel buiten werken', 'Achter een computer werken', 'Creatieve vrijheid om zelf iets te bedenken', 'Leiding geven aan anderen', 'Met je handen of apparatuur werken'], 'hulp': 'Kies er zoveel als je wilt.'},
-    {'type': 'keuze', 'deel': 'Wat drijft je', 'tekst': 'Wat weegt voor jou het zwaarst bij je studiekeuze?', 'opties': ['Dat ik de studie echt leuk vind', 'Dat ik daarna makkelijk een baan vind', 'Dat ik er goed mee kan verdienen', 'Dat de studie me uitdaagt', 'Dat ik daarna veel verschillende kanten op kan']},
     {'type': 'open', 'deel': 'Wat drijft je', 'tekst': 'Hoe zie je jezelf over tien jaar, qua werk en leven?'},
     {'type': 'keuze', 'deel': 'Praktisch', 'tekst': 'Hoe lang wil je ongeveer studeren?', 'opties': ['Zo kort mogelijk', 'Ongeveer vier jaar', 'Langer is prima, als het past']},
     {'type': 'keuze', 'deel': 'Praktisch', 'tekst': 'In welke taal wil je liefst studeren?', 'opties': ['Nederlands', 'Engels', 'Maakt me niet uit']},
-    {'type': 'keuze', 'deel': 'Praktisch', 'tekst': 'Wat past het best bij je?', 'opties': ['Zelf onderzoek doen en theorie begrijpen', 'Leren door te doen, met stages en praktijk', 'Een mix van beide'], 'hulp': 'HBO is meer gericht op de praktijk en het beroep. WO is meer gericht op theorie en onderzoek.'},
     {'type': 'open', 'deel': 'Praktisch', 'tekst': 'Is er iets dat je zeker niet wilt doen in je studie of later werk? Schrijf anders: niets.'}
 ]
 
@@ -360,15 +359,15 @@ def niveau_tekst():
 
 
 def niveau_regel():
-    """Opdracht over het opleidingsniveau, strikt of ruim."""
-    if st.session_state.get("niveau_breed"):
-        return ("de leerling weet nog niet welk niveau (MBO, HBO of WO) past en wil breed kijken. Kies het niveau dat per "
-                "opleiding het best past bij de antwoorden, vooral bij de vragen over theorie of praktijk en over HBO of WO. "
-                "Neem in de top en in de overige lijst opleidingen van meer dan één niveau op, vooral HBO en WO, en noem bij "
-                "elke opleiding het niveau erbij (bij MBO ook niveau 2, 3 of 4).")
-    return (f"de leerling wil uitsluitend opleidingen op het niveau {niveau_tekst()} overwegen. Beveel dus NOOIT een "
-            "opleiding aan op een ander niveau, ook niet als die theoretisch beter zou passen. Bij MBO gaat het om "
-            "opleidingen op MBO-niveau 2, 3 of 4 (noem het niveau erbij).")
+    """Opdracht over het opleidingsniveau: de bot bepaalt zelf of MBO, HBO of WO past."""
+    return ("de leerling kiest niet zelf tussen MBO, HBO en WO: jij bepaalt per opleiding welk niveau het best past. "
+            "Baseer dat vooral op de antwoorden over hoe de leerling leert (theorie of praktijk), over onderzoek doen of leren "
+            "door te doen, over zelfstandig werken, over rekenen en taal, en op het huidige niveau en profiel. Meer theorie, "
+            "onderzoek en zelfstandigheid wijst vaker naar WO. Meer praktijk, stages en begeleiding wijst vaker naar HBO of MBO. "
+            "Zet het niveau tussen haakjes achter de naam van elke opleiding, bijvoorbeeld 'Bedrijfskunde (HBO)' of "
+            "'Psychologie (WO)' (bij MBO met niveau 2, 3 of 4). Neem in de top en in de overige lijst opleidingen van meer dan "
+            "één niveau op als dat past. Bestaat dezelfde richting op twee niveaus, noem dan het niveau dat het best past in "
+            "de top, en eventueel het andere niveau in de overige lijst.")
 
 
 def achtergrond_tekst():
@@ -418,7 +417,7 @@ def maak_bewaar_html(studies_lijst, overig_lijst):
 <style>body{{font-family:Arial,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#14121F;line-height:1.5}}
 h1{{margin-bottom:.2rem}}.studie{{border:1px solid #ddd;border-radius:12px;padding:1rem 1.4rem;margin:1rem 0;page-break-inside:avoid}}
 .match{{font-weight:bold;color:#3B6BFF}}.klein{{font-size:.9rem;color:#555}}</style></head><body>
-<h1>Mijn studieadvies</h1><p>{datum} · {html.escape(achtergrond_tekst())} · gekozen niveau: {html.escape(niveau_tekst())}</p>
+<h1>Mijn studieadvies</h1><p>{datum} · {html.escape(achtergrond_tekst())}</p>
 <p class="klein">Dit advies is een startpunt, geen eindoordeel. Het is gemaakt met AI en kan fouten bevatten. Check opleidingen, toelatingseisen en open dagen altijd zelf op de officiële websites.</p>
 {''.join(blokken)}{overig_html}{extra}</body></html>"""
 
@@ -427,7 +426,7 @@ DEEL_UITLEG = {
     "Jouw situatie": "Dit deel bepaalt welke opleidingen in aanmerking komen: je niveau, profiel en vakken.",
     "Interesses": "Dit deel telt het zwaarst mee. Het laat zien waar je energie van krijgt.",
     "Waar ben je goed in": "Dit deel laat zien waar je sterk in bent en wat je makkelijk aankunt.",
-    "Hoe werk je": "Dit deel gaat over je werkstijl en helpt bij het kiezen van een soort werk en opleiding.",
+    "Hoe werk je": "Dit deel gaat over hoe je leert en werkt. Het bepaalt mede of MBO, HBO of WO het best past.",
     "Wat drijft je": "Dit deel gaat over wat je belangrijk vindt in je studie en werk.",
     "Praktisch": "Dit deel geeft randvoorwaarden, zoals studieduur, taal en manier van leren.",
 }
@@ -487,15 +486,15 @@ def beantwoord_vervolgvraag(vraag):
     """Laat de AI een vervolgvraag beantwoorden, met de antwoorden, het advies en het gesprek als context."""
     overzicht = overzicht_tekst()
     geschiedenis = "\n".join(
-        f"{'Leerling' if b['rol'] == 'user' else 'Studiebot'}: {b['tekst']}"
+        f"{'Leerling' if b['rol'] == 'user' else 'StudiePeil'}: {b['tekst']}"
         for b in st.session_state.chat[-8:]) or "(nog geen eerder gesprek)"
-    prompt = f"""Je bent Studiebot, een zakelijke studiekeuzehulp voor een scholier in Nederland.
+    prompt = f"""Je bent StudiePeil, een zakelijke studiekeuzehulp voor een scholier in Nederland.
 Beantwoord de vervolgvraag van de leerling.
 
 Antwoorden van de leerling op de vragenlijst:
 {overzicht}
 
-Huidig niveau: {achtergrond_tekst()}. Gekozen opleidingsniveau: {niveau_tekst()}.
+Huidig niveau: {achtergrond_tekst()}.
 
 Het advies dat de leerling kreeg:
 {st.session_state.advies}
@@ -522,7 +521,7 @@ def stel_vraag(vraag):
     vraag = (vraag or "").strip()[:500]
     if not vraag:
         return
-    with st.spinner("Studiebot denkt na..."):
+    with st.spinner("StudiePeil denkt na..."):
         try:
             antwoord = beantwoord_vervolgvraag(vraag)
         except Exception as e:
@@ -536,7 +535,7 @@ actief = actieve_vragen()
 
 # ---------- Topbalk ----------
 st.markdown("""
-<div class="topbar"><span class="dot"></span><span class="naam">Studiebot</span><span class="sub">jouw studiekeuzetest</span></div>
+<div class="topbar"><span class="dot"></span><span class="naam">StudiePeil</span><span class="sub">jouw studiekeuzetest</span></div>
 """, unsafe_allow_html=True)
 
 # ---------- Welkomstscherm ----------
@@ -544,9 +543,9 @@ if st.session_state.stap == -1:
     st.markdown("""
     <div class="welkom">
         <h1>Ontdek welke studie echt bij je past.</h1>
-        <p>Je krijgt 35 vragen in zes delen: je situatie, je interesses, waar je goed in bent, hoe je werkt,
+        <p>Je krijgt 34 vragen in zes delen: je situatie, je interesses, waar je goed in bent, hoe je werkt,
         wat je drijft en wat praktisch voor je telt. Reken op ongeveer 10 minuten. Aan het eind denkt de AI vrij na over welke opleidingen het beste passen.</p>
-        <p class="klein">Je antwoorden worden alleen gebruikt om je advies te maken en worden niet door Studiebot
+        <p class="klein">Je antwoorden worden alleen gebruikt om je advies te maken en worden niet door StudiePeil
         opgeslagen. Voor het advies worden ze wel naar Google (Gemini) gestuurd.</p>
     </div>
     """, unsafe_allow_html=True)
@@ -603,8 +602,6 @@ elif st.session_state.stap < len(actief):
         if vraag["type"] == "multi":
             keuze = st.pills("Kies één of meer opties:", vraag["opties"], selection_mode="multi",
                              key=widget_key, label_visibility="collapsed")
-            if vraag.get("hulp"):
-                st.caption(vraag["hulp"])
             if st.button("Volgende"):
                 if keuze:
                     sla_antwoord_op(vraag, ", ".join(keuze), list(keuze))
@@ -612,11 +609,12 @@ elif st.session_state.stap < len(actief):
                     st.warning("Kies minstens één optie.")
 
         elif vraag["type"] == "keuze":
-            keuze = st.radio("Kies een optie:", vraag["opties"], key=widget_key, label_visibility="collapsed")
-            if vraag.get("hulp"):
-                st.caption(vraag["hulp"])
+            keuze = st.radio("Kies een optie:", vraag["opties"], index=None, key=widget_key, label_visibility="collapsed")
             if st.button("Volgende"):
-                sla_antwoord_op(vraag, keuze, keuze)
+                if keuze:
+                    sla_antwoord_op(vraag, keuze, keuze)
+                else:
+                    st.warning("Kies eerst een antwoord.")
 
         else:
             antwoord = st.text_area("Jouw antwoord:", key=widget_key, label_visibility="collapsed")
@@ -654,13 +652,13 @@ Noem niet alleen de grootste of bekendste opleidingen. Neem ook kleinere of spec
 BELANGRIJK 1: {niveau_regel()}
 
 BELANGRIJK 2: de leerling zit nu op: {achtergrond_tekst()}. Houd rekening met toelaatbaarheid.
-Als een gekozen niveau niet rechtstreeks bereikbaar is vanuit dit diploma (bijvoorbeeld WO
-vanaf vmbo), beveel dan toch opleidingen op het gekozen niveau aan, maar benoem kort welke
+Is een opleiding niet rechtstreeks bereikbaar vanuit dit diploma (bijvoorbeeld WO
+vanaf vmbo), beveel die dan alleen aan als hij echt goed past, en benoem kort welke
 route daarvoor nodig is (zoals eerst MBO-4 of havo).
 
 Geef een top {TOP_N}, gesorteerd van beste naar minste match. Houd je EXACT aan dit formaat per opleiding:
 
-### Naam van de opleiding
+### Naam van de opleiding (niveau)
 Match: X/100
 - eerste reden, met een concrete verwijzing naar een specifiek antwoord van de leerling
 - tweede reden, idem
@@ -679,11 +677,10 @@ allemaal goed en krijgen daarom een score van minimaal 75. De scores liggen dich
 Schrijf voor de eerste koptekst geen inleiding.
 
 Zet na de laatste opleiding op een nieuwe regel precies deze regel: ---OVERIG---
-Noem daarna alle andere bestaande Nederlandse opleidingen op het gekozen niveau (het niveau-eis uit
-BELANGRIJK 1 geldt ook hier) die minstens een score van {MIN_SCORE_EXTRA} krijgen, maximaal {EXTRA_N}, van hoge naar
+Noem daarna alle andere bestaande Nederlandse opleidingen (BELANGRIJK 1 geldt ook hier) die minstens een score van {MIN_SCORE_EXTRA} krijgen, maximaal {EXTRA_N}, van hoge naar
 lage score. Is er maar een klein aantal passend, noem er dan minder. Verzin geen opleidingen om de lijst
 te vullen en noem nooit een opleiding onder de {MIN_SCORE_EXTRA}. Alleen naam en score, één per regel, in dit formaat:
-Naam van de opleiding | score
+Naam van de opleiding (niveau) | score
 Elke score is een geheel getal van {MIN_SCORE_EXTRA} tot 100 en ligt niet hoger dan de laagste score uit de top {TOP_N}.
 Geen uitleg, geen opsommingstekens en geen extra tekst in deze lijst.
 
@@ -707,8 +704,7 @@ else:
     overig_tekst = delen[1] if len(delen) > 1 else ""
 
     st.markdown(f'<div class="advies-intro"><h3>Jouw studieadvies</h3>'
-                f'<p>Huidig niveau: <strong>{achtergrond_tekst()}</strong><br>'
-                f'Gekozen opleidingsniveau: <strong>{niveau_tekst()}</strong></p>'
+                f'<p>Huidig niveau: <strong>{achtergrond_tekst()}</strong></p>'
                 f'{markdown_naar_html(intro) if intro else ""}</div>',
                 unsafe_allow_html=True)
 
@@ -753,8 +749,9 @@ else:
             if st.button(f"Meer info over {studie['naam']}", key=f"info_btn_{i}"):
                 with st.spinner("Praktische info opzoeken..."):
                     vandaag = datetime.date.today().strftime("%d-%m-%Y")
-                    basis = f"""voor de opleiding "{studie['naam']}" in Nederland, voor een scholier die uitsluitend
-    opleidingen op niveau {niveau_tekst()} overweegt (ga dus alleen in op dit niveau).
+                    basis = f"""voor de opleiding "{studie['naam']}" in Nederland, voor een scholier die nog niet weet of MBO,
+    HBO of WO het best past. Ga in op het niveau dat in de opleidingsnaam staat. Staat er geen niveau bij, kies dan het
+    niveau dat het best bij de leerling past.
     De leerling zit nu op: {achtergrond_tekst()}."""
                     punten_1_2 = f"""1. In welke Nederlandse steden deze opleiding op dit niveau wordt aangeboden
        (bij MBO: bij welke ROC's).
@@ -910,7 +907,7 @@ else:
 
     with tab_feedback:
         formulier_url = geheim("FORMULIER_URL")
-        st.markdown('<div class="chat-hero"><h2>Help ons onderzoek</h2>'
+        st.markdown('<div class="chat-hero"><h2>Help mijn onderzoek</h2>'
                     '<p class="chat-uitleg">Past dit advies bij je? Beantwoord een paar korte vragen (ongeveer 2 minuten). '
                     'Het formulier is anoniem en bevat jouw antwoorden op de vragen niet. Jouw mening telt echt mee.</p></div>',
                     unsafe_allow_html=True)
