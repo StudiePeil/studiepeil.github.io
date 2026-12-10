@@ -1,3 +1,5 @@
+import json
+import base64
 import re
 import time
 import html
@@ -389,6 +391,38 @@ def sla_antwoord_op(vraag, tekst, ruwe_waarde):
     st.rerun()
 
 
+def studiekeuze_link(naam):
+    """Link naar de zoekresultaten van Studiekeuze123 voor deze opleiding."""
+    zoek = re.sub(r"\s*\(.*?\)", "", naam).strip() or naam
+    zoek_json = json.dumps({"textSearch": [zoek]}, separators=(",", ":"), ensure_ascii=False)
+    code = base64.b64encode(zoek_json.encode("utf-8")).decode("ascii")
+    return "https://www.studiekeuze123.nl/opleidingen?f=" + urllib.parse.quote(code, safe="")
+
+
+def maak_bewaar_html(studies_lijst, overig_lijst):
+    """Maakt een los HTML-bestand van het advies, om te bewaren of te printen."""
+    blokken = []
+    for naam, score, inhoud in studies_lijst:
+        match = f'<p class="match">Match {score}/100</p>' if score is not None else ""
+        blokken.append(f'<div class="studie"><h2>{html.escape(naam)}</h2>{match}{markdown_naar_html(inhoud)}'
+                       f'<p class="klein"><a href="{html.escape(studiekeuze_link(naam))}">Bekijk deze opleiding op Studiekeuze123</a></p></div>')
+    extra = ""
+    for naam, info in st.session_state.get("extra_info", {}).items():
+        extra += f'<div class="studie"><h2>Meer info: {html.escape(naam)}</h2>{markdown_naar_html(info["tekst"])}</div>'
+    overig_html = ""
+    if overig_lijst:
+        regels = "".join(f"<li>{html.escape(n)} ({sc})</li>" for n, sc in overig_lijst)
+        overig_html = f"<h2>Ook interessant</h2><ul>{regels}</ul>"
+    datum = datetime.date.today().strftime("%d-%m-%Y")
+    return f"""<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Mijn studieadvies</title>
+<style>body{{font-family:Arial,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#14121F;line-height:1.5}}
+h1{{margin-bottom:.2rem}}.studie{{border:1px solid #ddd;border-radius:12px;padding:1rem 1.4rem;margin:1rem 0;page-break-inside:avoid}}
+.match{{font-weight:bold;color:#3B6BFF}}.klein{{font-size:.9rem;color:#555}}</style></head><body>
+<h1>Mijn studieadvies</h1><p>{datum} · {html.escape(achtergrond_tekst())} · gekozen niveau: {html.escape(niveau_tekst())}</p>
+<p class="klein">Dit advies is een startpunt, geen eindoordeel. Het is gemaakt met AI en kan fouten bevatten. Check opleidingen, toelatingseisen en open dagen altijd zelf op de officiële websites.</p>
+{''.join(blokken)}{overig_html}{extra}</body></html>"""
+
+
 DEEL_UITLEG = {
     "Jouw situatie": "Dit deel bepaalt welke opleidingen in aanmerking komen: je niveau, profiel en vakken.",
     "Interesses": "Dit deel telt het zwaarst mee. Het laat zien waar je energie van krijgt.",
@@ -694,6 +728,7 @@ else:
     tab_advies, tab_chat, tab_feedback = st.tabs(["Advies", "Chatbot voor vervolgvragen", "Geef je feedback"])
 
     with tab_advies:
+        bewaar_studies = []
         for i, studie in enumerate(studies):
             inhoud = studie['inhoud']
             score = None
@@ -701,6 +736,7 @@ else:
             if m:
                 score = max(0, min(100, int(m.group(1))))
                 inhoud = (inhoud[:m.start()] + inhoud[m.end():]).strip()
+            bewaar_studies.append((studie['naam'], score, inhoud))
             match_html = ""
             if score is not None:
                 match_html = (f'<div class="match-rij"><span class="match-score">Match {score}/100</span>'
@@ -710,7 +746,7 @@ else:
                 <h4>{html.escape(studie['naam'])}</h4>
                 {match_html}
                 {markdown_naar_html(inhoud)}
-                <p class="bronnen"><a href="{html.escape("https://www.google.com/search?q=" + urllib.parse.quote_plus(studie['naam'] + " studiekeuze123"))}" target="_blank">Bekijk deze opleiding via Studiekeuze123 (zoeken)</a></p>
+                <p class="bronnen"><a href="{html.escape(studiekeuze_link(studie['naam']))}" target="_blank">Bekijk deze opleiding op Studiekeuze123</a></p>
             </div>
             """, unsafe_allow_html=True)
 
@@ -730,12 +766,18 @@ else:
     Gebruik bij voorkeur officiële bronnen (websites van hogescholen, universiteiten, ROC's,
     Studiekeuze123, DUO).
 
-    Geef kort en praktisch, zakelijk en zonder inleiding:
+    Geef kort en praktisch, zakelijk en zonder inleiding, in vijf genummerde punten:
     {punten_1_2}
     3. De eerstvolgende open dagen. Noem een open dag ALLEEN met instelling en datum als je die
        zelf op een officiële site hebt gevonden. Verzin of raad nooit een datum en schrijf nooit
        dat je een website hebt geraadpleegd als dat niet zo is. Vind je ze niet, zeg dat dan
        en noem alleen de gebruikelijke periode.
+
+    4. Welke beroepen of functies je met deze opleiding kunt krijgen: noem 3 tot 5 voorbeelden, elk met
+       één korte uitleg van wat je daar doet.
+    5. Volgende stap: 3 tot 4 concrete dingen die de leerling nu kan doen om verder te komen, zoals een open
+       dag, meeloopdag of proefstuderen bijwonen, een studiekeuzecheck doen of aanmelden via Studielink.
+       Noem een aanmelddeadline ALLEEN als je die zeker weet, en geef dan aan dat de leerling het controleert.
 
     Sluit af met één korte zin dat de leerling toelatingseisen en data altijd moet checken op de
     officiële website van de instelling."""
@@ -747,6 +789,12 @@ else:
     3. In welke periode van het jaar open dagen voor dit soort opleiding doorgaans plaatsvinden
        (bijvoorbeeld: najaar en voorjaar). Noem GEEN exacte data, GEEN instellingen met datums,
        en schrijf nooit dat je een website hebt geraadpleegd of dat gegevens actueel zijn.
+
+    4. Welke beroepen of functies je met deze opleiding kunt krijgen: noem 3 tot 5 voorbeelden, elk met
+       één korte uitleg van wat je daar doet.
+    5. Volgende stap: 3 tot 4 concrete dingen die de leerling nu kan doen om verder te komen, zoals een open
+       dag, meeloopdag of proefstuderen bijwonen, een studiekeuzecheck doen of aanmelden via Studielink.
+       Noem een aanmelddeadline ALLEEN als je die zeker weet, en geef dan aan dat de leerling het controleert.
 
     Sluit af met één korte zin dat exacte toelatingseisen en open-dagdata per instelling en per
     jaar verschillen, en dat de leerling dit altijd moet checken op de officiële website."""
@@ -803,6 +851,10 @@ else:
 
         st.markdown('<div class="meer-link"><a href="https://www.studiekeuze123.nl/" target="_blank">'
                     'Bekijk meer opleidingen in deze richting op Studiekeuze123 →</a></div>', unsafe_allow_html=True)
+
+        st.download_button("Bewaar je advies", data=maak_bewaar_html(bewaar_studies, overig),
+                           file_name="mijn-studieadvies.html", mime="text/html", key="bewaar_advies")
+        st.caption("Je krijgt een bestand met je advies dat je kunt openen, printen of bewaren als pdf.")
 
 
         st.markdown('<div class="aanbeveling"><h4>Praat verder met de chatbot</h4>'
